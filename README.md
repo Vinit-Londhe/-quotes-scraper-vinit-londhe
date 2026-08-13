@@ -25,8 +25,8 @@ Playwright (Chromium) is used for browser automation because the assignment requ
 ### A — Clone and install locally
 
 ```bash
-git clone https://github.com/vinitlondhe/quotes-scraper-vinit-londhe.git
-cd quotes-scraper-vinit-londhe
+git clone https://github.com/Vinit-Londhe/-quotes-scraper-vinit-londhe.git
+cd -quotes-scraper-vinit-londhe
 python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -e .
@@ -36,7 +36,7 @@ playwright install chromium
 ### B — Install directly from GitHub
 
 ```bash
-pip install "git+https://github.com/vinitlondhe/quotes-scraper-vinit-londhe.git"
+pip install "git+https://github.com/Vinit-Londhe/-quotes-scraper-vinit-londhe.git"
 playwright install chromium
 ```
 

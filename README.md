@@ -16,9 +16,11 @@ Playwright (Chromium) is used for browser automation because the assignment requ
 
 ## Assumptions & limitations
 
-- Tested on macOS with Python 3.11. Should work on Linux; Windows paths are untested.
+- Tested on macOS with Python 3.11+. Works on Linux. Windows paths are supported but Playwright may require Visual C++ redistributables.
 - Requires a Chromium binary downloaded by Playwright (`playwright install chromium`).
 - `data/memory.csv` is gitignored so reviewer machines start fresh.
+
+---
 
 ## Installation
 
@@ -27,27 +29,81 @@ Playwright (Chromium) is used for browser automation because the assignment requ
 ```bash
 git clone https://github.com/Vinit-Londhe/-quotes-scraper-vinit-londhe.git
 cd -quotes-scraper-vinit-londhe
-python -m venv .venv
-source .venv/bin/activate        # Windows: .venv\Scripts\activate
-pip install -e .
-playwright install chromium
 ```
 
-### B — Install directly from GitHub
-
+**macOS / Linux**
 ```bash
-pip install "git+https://github.com/Vinit-Londhe/-quotes-scraper-vinit-londhe.git"
-playwright install chromium
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -e .
+python3 -m playwright install chromium
 ```
+
+**Windows**
+```cmd
+python -m venv .venv
+.venv\Scripts\activate
+pip install -e .
+python -m playwright install chromium
+```
+
+---
+
+### B — Install directly from GitHub (no cloning)
+
+**macOS**
+```bash
+pip3 install "git+https://github.com/Vinit-Londhe/-quotes-scraper-vinit-londhe.git"
+python3 -m playwright install chromium
+```
+
+**Linux**
+```bash
+pip3 install "git+https://github.com/Vinit-Londhe/-quotes-scraper-vinit-londhe.git"
+python3 -m playwright install chromium
+# Linux also needs these system dependencies for Chromium:
+python3 -m playwright install-deps chromium
+```
+
+**Windows**
+```cmd
+pip install "git+https://github.com/Vinit-Londhe/-quotes-scraper-vinit-londhe.git"
+python -m playwright install chromium
+```
+
+---
 
 ## Supplying login credentials
 
+### If you cloned the repo
 ```bash
 cp .env.example .env
-# Edit .env and set SCRAPER_USERNAME and SCRAPER_PASSWORD
+# Open .env and set SCRAPER_USERNAME and SCRAPER_PASSWORD
 ```
 
-The scraper reads these values with `python-dotenv` at startup. Your `.env` file is gitignored and will never be committed.
+### If you installed directly from GitHub (no clone)
+Create a `.env` file manually in the folder where you will run the command:
+
+**macOS / Linux**
+```bash
+echo "SCRAPER_USERNAME=admin" > .env
+echo "SCRAPER_PASSWORD=admin" >> .env
+```
+
+**Windows (Command Prompt)**
+```cmd
+echo SCRAPER_USERNAME=admin > .env
+echo SCRAPER_PASSWORD=admin >> .env
+```
+
+**Windows (PowerShell)**
+```powershell
+"SCRAPER_USERNAME=admin`nSCRAPER_PASSWORD=admin" | Out-File -Encoding utf8 .env
+```
+
+> The scraper looks for `.env` in the directory where you run the command. Replace `admin`/`admin` with your actual credentials.
+
+---
 
 ## Usage
 
@@ -73,9 +129,17 @@ quotes-scraper backfill --help
 quotes-scraper latest --help
 ```
 
+> **Windows / Linux note:** if `quotes-scraper` is not found after install, run it as:
+> ```bash
+> python3 -m quotes_scraper.cli backfill
+> python3 -m quotes_scraper.cli latest
+> ```
+
+---
+
 ## Output / memory file
 
-Records are stored in **`data/memory.csv`** (created automatically on first run).
+Records are stored in **`data/memory.csv`** (created automatically on first run in the current working directory).
 
 | Field | Description |
 |-------|-------------|
@@ -83,6 +147,8 @@ Records are stored in **`data/memory.csv`** (created automatically on first run)
 | `author` | Author name |
 | `tags` | Comma-separated tags |
 | `page_number` | Source page on the website |
+
+---
 
 ## Headless vs headed mode
 

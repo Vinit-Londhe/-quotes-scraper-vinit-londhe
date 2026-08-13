@@ -78,3 +78,7 @@ def latest(headless: bool):
         f"Done.  Added {added} new quote(s).  "
         f"Total in memory: {len(merged)}."
     )
+
+
+if __name__ == "__main__":
+    cli()

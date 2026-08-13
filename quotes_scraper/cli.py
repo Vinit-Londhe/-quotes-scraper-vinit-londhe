@@ -1,3 +1,5 @@
+from pathlib import Path
+
 import click
 from dotenv import load_dotenv
 from playwright.sync_api import sync_playwright
@@ -6,7 +8,8 @@ from quotes_scraper import storage
 from quotes_scraper.auth import login
 from quotes_scraper.scraper import scrape_all_pages
 
-load_dotenv()
+# Search for .env in cwd first, then home directory as fallback
+load_dotenv(Path.cwd() / ".env") or load_dotenv(Path.home() / ".env")
 
 
 def _run_scraper(headless: bool) -> tuple:

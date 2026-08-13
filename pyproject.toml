@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quotes-scraper-vinit-londhe"
+version = "0.1.0"
+description = "Command-line web scraper for quotes.toscrape.com"
+requires-python = ">=3.10"
+dependencies = [
+    "playwright>=1.44",
+    "click>=8.1",
+    "python-dotenv>=1.0",
+]
+
+[project.scripts]
+quotes-scraper = "quotes_scraper.cli:cli"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["quotes_scraper*"]

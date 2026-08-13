@@ -129,7 +129,15 @@ quotes-scraper backfill --help
 quotes-scraper latest --help
 ```
 
-> **Windows / Linux note:** if `quotes-scraper` is not found after install, run it as:
+> **If `quotes-scraper` is not found after install**, Python's bin folder is not in your PATH.
+>
+> **macOS (system Python fix — run once):**
+> ```bash
+> echo 'export PATH="/Library/Frameworks/Python.framework/Versions/3.13/bin:$PATH"' >> ~/.zshrc && source ~/.zshrc
+> ```
+> Then retry `quotes-scraper backfill`.
+>
+> **Or run directly without PATH fix (all platforms):**
 > ```bash
 > python3 -m quotes_scraper.cli backfill
 > python3 -m quotes_scraper.cli latest
